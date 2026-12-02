@@ -1,8 +1,8 @@
 # Generated from packages/casks/Discord/goofcord.yaml. Edit the YAML and regenerate.
 
 cask "goofcord" do
-  version "2.3.1"
-  sha256 "4f333711ff5e836bea2fd944e455a25e66b8abcb6df74c73b7de5177e71f57dd"
+  version "2.3.2"
+  sha256 "c184b0ee16e32f49477f83e129e339e28edf774a3085ccc2a52bdd676c12f65b"
 
   url "https://github.com/Milkshiift/GoofCord/releases/download/v#{version}/GoofCord-#{version}-mac-arm64.dmg"
   name "Goofcord"
