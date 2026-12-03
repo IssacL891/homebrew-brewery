@@ -1,8 +1,8 @@
 # Generated from packages/casks/Yaagl/yaagl-zzz.yaml. Edit the YAML and regenerate.
 
 cask "yaagl-zzz-pre" do
-  version "0.4.1-alpha"
-  sha256 "7307d2feb39d8b538ab61aeab7e956412e7e96a96249fb4a1b8158fa5911e08b"
+  version "0.4.1-alpha2"
+  sha256 "64c883464916a3e9fa21d22b1980882dcfa7654a55f1d8277d433790e1e52fe6"
 
   url "https://github.com/yaagl/yet-another-anime-game-launcher/releases/download/#{version}/Yaagl.ZZZ.app.tar.gz"
   name "Yet Another Anime Game Launcher"
