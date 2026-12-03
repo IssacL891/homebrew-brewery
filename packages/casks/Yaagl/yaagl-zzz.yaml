@@ -21,5 +21,6 @@ channels:
     version: "0.4.0"
     sha256: "a147bd9b94be5a82dbd23e810d9a4d5a9cbfbbe80da40f66626bf0e2c3556765"
   pre:
-    version: "0.4.1-alpha"
-    sha256: "7307d2feb39d8b538ab61aeab7e956412e7e96a96249fb4a1b8158fa5911e08b"
+    version: "0.4.1-alpha2"
+    sha256: "64c883464916a3e9fa21d22b1980882dcfa7654a55f1d8277d433790e1e52fe6"
+    tag: 0.4.1-alpha2
