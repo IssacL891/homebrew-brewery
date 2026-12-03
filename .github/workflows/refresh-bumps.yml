@@ -1,0 +1,65 @@
+name: Refresh queued Brewery bumps
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brewery-refresh-bumps
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: ${{ github.ref == 'refs/heads/main' && vars.BREWERY_PUBLISH_ENABLED == 'true' }}
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the refresh code
+        if: ${{ !env.ACT }}
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        if: ${{ !env.ACT }}
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the publisher dependencies
+        if: ${{ !env.ACT }}
+        run: python -m pip install -r automation/requirements.txt
+
+      - name: Obtain a tap-scoped publishing token
+        if: ${{ !env.ACT }}
+        id: app
+        uses: actions/create-github-app-token@7bd03711494f032dfa3be3558f7dc8787b0be333 # v3.1.0
+        with:
+          client-id: ${{ vars.BREWERY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BREWERY_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Bring queued bump branches up to date
+        if: ${{ !env.ACT }}
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BREWERY_APP_BOT: ${{ vars.BREWERY_APP_BOT }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          test -n "$APP_SLUG"
+          test "$BREWERY_APP_BOT" = "${APP_SLUG}[bot]"
+          python -m automation.refresh_bumps
+
+      - name: Exercise branch refresh fixtures on the local runner
+        if: ${{ env.ACT }}
+        working-directory: ${{ vars.BREWERY_FIXTURE_ROOT }}
+        env:
+          FIXTURE_PYTHON: ${{ vars.BREWERY_FIXTURE_PYTHON }}
+        run: |
+          test "$(uname -s)" = Darwin
+          "${FIXTURE_PYTHON:-python3}" -m unittest discover -s tests -p 'test_publish.py' -v

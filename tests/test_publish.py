@@ -2,13 +2,14 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from automation.bumps import PackageResult
 from automation.manifests import load_manifest
 from automation.package_diff import prepare_bump
 from automation.pr_validation import bump_branch, git
 from automation.publish import GitHub, PublishError, publish_bumps
+from automation.refresh_bumps import refresh_queued_bumps
 from automation.releases import Candidate
 from automation.render import render_tree
 from test_package_diff import CANDIDATE, DIGEST, MANIFEST, PRERELEASE_CASK
@@ -71,6 +72,39 @@ def pull(title, *, author="IssacL891", branch="bump-dartotsu-1.0.0", state="open
 
 
 class PublisherTests(unittest.TestCase):
+    def test_refresh_queued_bumps_leaves_other_pull_requests_alone(self):
+        api = GitHub(Path.cwd(), GitHubFixture.repository, GitHubFixture.app_login)
+        eligible = pull("dartotsu 1.2.3", author=api.app_login, branch=BRANCH)
+        eligible.update(draft=False, auto_merge={"enabled_by": {"login": api.app_login}})
+        pulls = [
+            eligible,
+            {**eligible, "number": 4, "head": {**eligible["head"], "ref": "brewery-bump/formula/libsoil/2.0"}},
+            {**eligible, "number": 5, "draft": True},
+            {**eligible, "number": 6, "auto_merge": None},
+            {**eligible, "number": 7, "auto_merge": {"enabled_by": {"login": "maintainer"}}},
+            {**eligible, "number": 8, "user": {"login": "maintainer"}},
+            {**eligible, "number": 9, "head": {**eligible["head"], "repo": {"full_name": "fork/tap"}}},
+            {**eligible, "number": 10, "head": {**eligible["head"], "ref": "brewery-repair/issue-216"}},
+        ]
+        with (
+            patch.object(api, "list_open", return_value=list(reversed(pulls))),
+            patch.object(api, "refresh_pr_branch", side_effect=[PublishError("could not update PR #3"), True]) as refresh,
+        ):
+            self.assertEqual(refresh_queued_bumps(api), ["could not update PR #3"])
+        self.assertEqual(refresh.call_args_list, [call(3, HEAD), call(4, HEAD)])
+
+    def test_refresh_pr_branch_updates_only_a_behind_head_with_a_lease(self):
+        api = GitHub(Path.cwd(), GitHubFixture.repository, GitHubFixture.app_login)
+        with patch.object(api, "api", side_effect=[{"behind_by": 0}, {"behind_by": 3}, {}]) as request:
+            self.assertFalse(api.refresh_pr_branch(3, HEAD))
+            self.assertTrue(api.refresh_pr_branch(3, HEAD))
+        compare = f"{api.path}/compare/main...{HEAD}?per_page=1"
+        self.assertEqual([entry.args[0] for entry in request.call_args_list], [
+            compare, compare, f"{api.path}/pulls/3/update-branch",
+        ])
+        self.assertEqual(request.call_args.kwargs["method"], "PUT")
+        self.assertEqual(request.call_args.kwargs["data"], {"expected_head_sha": HEAD})
+
     def test_stale_legacy_pr_does_not_block_a_new_verified_bump(self):
         api = GitHubFixture(open_prs=[pull("dartotsu 1.0.0")])
         results = publish_bumps(api, BASE, [PACKAGE], {("cask", "dartotsu"): "1.0.0"})

@@ -206,6 +206,20 @@ class GitHub:
             label=f"could not request auto-merge for PR #{number}", parse=False,
         )
 
+    def refresh_pr_branch(self, number: int, expected_head: str) -> bool:
+        comparison = self.api(
+            f"{self.path}/compare/{self.default_branch}...{expected_head}?per_page=1",
+            label=f"could not compare PR #{number} with {self.default_branch}",
+        )
+        if not comparison["behind_by"]:
+            return False
+        self.api(
+            f"{self.path}/pulls/{number}/update-branch", method="PUT",
+            label=f"could not update PR #{number} (the branch may have moved or have conflicts)",
+            data={"expected_head_sha": expected_head},
+        )
+        return True
+
     def release(self, tag: str) -> dict | None:
         pages = self.api(f"{self.path}/releases?per_page=100", label="could not read binary releases", paginate=True)
         releases = [item for page in pages for item in page if item.get("tag_name") == tag]
