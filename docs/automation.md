@@ -25,6 +25,11 @@ GitHub auto-merge and set BREWERY_PUBLISH_ENABLED to true only after the require
 check is in force. Confirm an app PR has no bypass and stays open when the
 check fails.
 
+When `main` advances, **Refresh queued Brewery bumps** brings behind branches
+up to date for same-repository bump PRs created and queued by the Brewery App.
+GitHub runs `package-validation` on the new head before native auto-merge.
+Use the workflow's manual dispatch on `main` to retry a branch update.
+
 ## Failure issues and repair pull requests
 
 The scheduled reporter opens one issue per active package or workflow stage and
