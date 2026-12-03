@@ -1,8 +1,8 @@
 # Generated from packages/casks/Yaagl/yaagl-hsr.yaml. Edit the YAML and regenerate.
 
 cask "yaagl-hsr-pre" do
-  version "0.4.1-alpha"
-  sha256 "c293e5a5a759246ed9ffa7fb97665b9b061c45adb1912ed81ded0305fdecc74b"
+  version "0.4.1-alpha2"
+  sha256 "b6bf211ce658da067b43f35a397530f07fd28209c29aa1b2980a38578fde1c89"
 
   url "https://github.com/yaagl/yet-another-anime-game-launcher/releases/download/#{version}/Yaagl.HSR.app.tar.gz"
   name "Yet Another Anime Game Launcher"
