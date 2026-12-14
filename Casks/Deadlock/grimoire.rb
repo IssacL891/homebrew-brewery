@@ -1,10 +1,10 @@
 # Generated from packages/casks/Deadlock/grimoire.yaml. Edit the YAML and regenerate.
 
 cask "grimoire" do
-  version "1.35.1"
-  sha256 "ed5f21ed7ad6712b1ced648174d2157e0d8777b795a65a312ccb92154ca29648"
+  version "1.36.0"
+  sha256 "85a40e50c0e1714458cf90c335a0e5dae74678452245c8412fcd945fcdeace67"
 
-  url "https://github.com/Slush97/grimoire/releases/download/v#{version}/Grimoire-#{version}-arm64.dmg"
+  url "https://github.com/Slush97/grimoire/releases/download/v1.36.0/Grimoire-1.36.0-arm64.dmg"
   name "Grimoire"
   desc "Mod manager and companion tool for Deadlock"
   homepage "https://github.com/Slush97/grimoire"
