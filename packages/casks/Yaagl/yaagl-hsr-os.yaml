@@ -18,8 +18,9 @@ upstream:
     universal: Yaagl.HSR.OS.app.tar.gz
 channels:
   stable:
-    version: "0.4.0"
-    sha256: "ce71055e881db9ccbbbab7b9804f754b7187a779bc5ab3556480c56cf00f30d4"
+    version: "0.4.1"
+    sha256: "5c7e66cd5fe0544a71ff90c62ef99dd8e7766b2646e54f6220a057faa1d24770"
+    tag: 0.4.1
   pre:
     version: "0.4.1-alpha2"
     sha256: "497bf5c6ce62356bab4b541139c3ec0565e53d5fdc7a24281ca1420194a811fc"
