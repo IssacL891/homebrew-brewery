@@ -18,8 +18,9 @@ upstream:
     universal: Yaagl.ZZZ.OS.app.tar.gz
 channels:
   stable:
-    version: "0.4.0"
-    sha256: "6afff5e5cc2ade249e75b4d8c911f4ab700418f1c3b04e6418e8171ee43ff5c3"
+    version: "0.4.1"
+    sha256: "e325aade94325a87434c1cd89b3a7fc8a6ecdf026efaafd88c316301e2dde806"
+    tag: 0.4.1
   pre:
     version: "0.4.1-alpha2"
     sha256: "45d104db7a1ef16b325eafb95c85547ff9e431824f2ae7f1d85e94a31c78dbfc"
