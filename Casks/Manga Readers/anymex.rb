@@ -1,8 +1,8 @@
 # Generated from packages/casks/Manga Readers/anymex.yaml. Edit the YAML and regenerate.
 
 cask "anymex" do
-  version "3.2.3"
-  sha256 "70ed8ca47fb4a60a4e34b3a9edc468b1bb3cc26aae1b1339d5a4d2b58a6c4b62"
+  version "3.2.4"
+  sha256 "cbf40cdff82ab3368ea96e98170100e898d8d2f15b83693b1d62cf1839968246"
 
   url "https://github.com/RyanYuuki/AnymeX/releases/download/v#{version}/AnymeX.dmg"
   name "AnymeX"
