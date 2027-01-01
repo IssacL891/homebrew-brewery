@@ -18,5 +18,6 @@ upstream:
     universal: Godot_Launcher-{version}-mac_universal.dmg
 channels:
   stable:
-    version: "1.14.0"
-    sha256: "5ba1dc3c8788290a75c2da5c3f352593c7ca287caeec98d703f2ad38ddf247b3"
+    version: "1.14.1"
+    sha256: "1f550d47af401016a62a1e617ce70bb5a6881bc2176bb951ac05e3735304c80a"
+    tag: v1.14.1
